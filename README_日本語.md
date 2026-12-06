@@ -23,3 +23,8 @@ Project Settings → Environment Variables に次を設定します。
 npm install
 npm run dev
 ```
+
+
+## デザイン
+- 参考画像に合わせて白背景、黒に近い文字色、薄いグレーの補助文字、黒い棚板に調整しています。
+- 背表紙画像そのものの色柄を主役にする配色です。
