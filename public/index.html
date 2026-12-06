@@ -3,36 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>My Note Library</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Tips — My Note Library</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <main class="shell">
     <header class="top">
-      <div>
-        <p class="eyebrow">PERSONAL KNOWLEDGE ARCHIVE</p>
-        <h1>My Note <span>Library.</span></h1>
-        <p class="sub">思いつきも、学びも、アイデアも。自分だけのノート本棚。</p>
+      <div class="eyebrow">PERSONAL KNOWLEDGE ARCHIVE</div>
+      <h1>My Note <span>Library.</span></h1>
+      <p class="sub">思いつきも、学びも、アイデアも。自分だけのノート本棚。</p>
+      <div class="tools">
+        <input id="search" type="search" placeholder="ノートを検索…" aria-label="ノートを検索">
+        <select id="genre" aria-label="ジャンルで絞り込み"><option value="">すべてのジャンル</option></select>
+        <select id="sort" aria-label="並び替え">
+          <option value="new">更新が新しい順</option>
+          <option value="title">タイトル順</option>
+          <option value="favorite">お気に入り順</option>
+        </select>
       </div>
-      <div class="count" id="count">LOADING</div>
     </header>
-    <section class="toolbar">
-      <input id="search" type="search" placeholder="ノートを検索…" aria-label="ノートを検索">
-      <select id="genre"><option value="">すべてのジャンル</option></select>
-      <select id="sort">
-        <option value="recent">更新が新しい順</option>
-        <option value="title">タイトル順</option>
-        <option value="favorite">お気に入り優先</option>
-      </select>
+    <section class="shelf-wrap">
+      <div class="shelf-heading"><span>MY BOOKSHELF</span><span id="count">読み込み中…</span></div>
+      <div id="shelf" class="shelf" aria-label="ノート本棚"></div>
+      <div class="shelf-ledge"></div>
     </section>
-    <section id="shelf" class="shelf" aria-live="polite">
-      <div class="loading">本棚を読み込んでいます…</div>
-    </section>
-    <footer>POWERED BY NOTION · MY NOTE LIBRARY</footer>
+    <p id="message" class="message">Notionからノートを読み込んでいます…</p>
+    <footer>POWERED BY NOTION · TIPS NOTE LIBRARY</footer>
   </main>
-  <script src="/app.js"></script>
+  <dialog id="detail">
+    <button class="close" id="close" aria-label="閉じる">×</button>
+    <div class="detail-inner">
+      <div class="detail-cover" id="detail-cover"></div>
+      <div class="detail-copy">
+        <div class="detail-kicker">MY NOTE</div>
+        <h2 id="detail-title"></h2>
+        <p id="detail-meta"></p>
+        <a id="open-notion" target="_blank" rel="noopener">Notionでノートを開く ↗</a>
+      </div>
+    </div>
+  </dialog>
+  <script src="/app.js" type="module"></script>
 </body>
 </html>

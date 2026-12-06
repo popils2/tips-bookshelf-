@@ -1,40 +1,25 @@
-# My Note Library — Notion連携本棚
+# Tips Bookshelf — Notion連携ウィジェット
 
-Notionの `archive` データベースを読み込み、背表紙が並ぶ本棚として表示するVercel用プロジェクトです。
+Notionの `archive` データベースを読み込み、画像の背表紙を横一列に並べる本棚です。
 
-## 1. 必要なもの
-- GitHubアカウント
-- Vercelアカウント
-- Notion内部インテグレーションのシークレット
-- archiveデータベースのデータソースID
+## Notion側の準備
+- 内部インテグレーションを `archive` データベースに接続してください。
+- `背表紙画像` は本棚に表示する縦長の背表紙画像です。
+- `表紙` は本をクリックしたときに大きく表示する画像です。
+- `背表紙画像` が空の場合は `背表紙ｶﾗｰ` とノートタイトルで代替表示します。
 
-## 2. GitHubへアップロード
-このフォルダの中身を新しいGitHubリポジトリにアップロードします。
+## Vercelの環境変数
+Project Settings → Environment Variables に次を設定します。
+- `NOTION_TOKEN`: Notion内部インテグレーションのSecret
+- `NOTION_DATA_SOURCE_ID`: `42ed4513-a00b-8072-862d-000b56bb1158`
 
-## 3. Vercelへデプロイ
-Vercelで「Add New Project」からGitHubリポジトリを選択してDeployします。
+トークンはブラウザ側のコードに書かず、必ずVercelの環境変数に保存してください。
 
-## 4. 環境変数を設定
-Vercelの Project Settings → Environment Variables に次を登録します。
+## GitHubへ反映
+このZIPを展開し、GitHubの `tips-bookshelf` リポジトリで既存ファイルを置き換えてアップロードしてください。アップロード後、VercelがGitHub連携で自動デプロイします。必要ならVercelのDeploymentsからRedeployしてください。
 
-- `NOTION_TOKEN` : Notion内部インテグレーションのInternal Integration Secret
-- `NOTION_DATA_SOURCE_ID` : `archive` のデータソースID（collection:// の後ろのUUID）
-
-値はチャットや公開コードに貼らず、Vercelの環境変数に直接入力してください。
-設定後、Redeployします。
-
-## 5. Notionに埋め込む
-デプロイ後のURL（例: https://your-project.vercel.app）をコピーし、
-NotionのTipsページで `/embed` を入力してURLを貼り付けます。
-
-## 表示仕様
-- 背表紙カラー（Red / Orange / Yellow / Green / Blue / Purple / Pink）
-- 表紙画像が設定されている場合は表紙画像を表示
-- タイトル、ジャンル、タグ、お気に入り、状態を取得
-- キーワード検索、ジャンル絞り込み、並べ替え
-- 本をクリックするとNotionの該当ノートを開く
-
-## 注意
-- APIトークンはブラウザー側に置かず、Vercelのサーバー環境変数に置きます。
-- Notion側で内部インテグレーションに `archive` データベースへのアクセス権を付与してください。
-- データソースIDはNotion APIで照会する対象です。データベースIDとは異なる場合があります。
+## ローカル確認
+```bash
+npm install
+npm run dev
+```
