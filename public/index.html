@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Note Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div>
+        <p class="eyebrow">PERSONAL KNOWLEDGE ARCHIVE</p>
+        <h1>My Note <span>Library.</span></h1>
+        <p class="sub">思いつきも、学びも、アイデアも。自分だけのノート本棚。</p>
+      </div>
+      <div class="count" id="count">LOADING</div>
+    </header>
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="ノートを検索…" aria-label="ノートを検索">
+      <select id="genre"><option value="">すべてのジャンル</option></select>
+      <select id="sort">
+        <option value="recent">更新が新しい順</option>
+        <option value="title">タイトル順</option>
+        <option value="favorite">お気に入り優先</option>
+      </select>
+    </section>
+    <section id="shelf" class="shelf" aria-live="polite">
+      <div class="loading">本棚を読み込んでいます…</div>
+    </section>
+    <footer>POWERED BY NOTION · MY NOTE LIBRARY</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

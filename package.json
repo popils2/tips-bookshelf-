@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@notionhq/client": "^5.0.0"
+  },
+  "devDependencies": {
+    "vercel": "^39.0.0"
+  }
+}
